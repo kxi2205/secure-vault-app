@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 export async function GET() {
   try {
     const client = await clientPromise;
-    const db = client.db();
+    const db = client.db("secure-vault-app");
     const col = db.collection("vault");
 
     // Fetch all vault items (simulating admin database access)
