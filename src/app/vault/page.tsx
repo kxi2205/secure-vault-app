@@ -208,7 +208,7 @@ export default function VaultPage() {
 
   const filtered = items.filter((it) => {
     const q = search.toLowerCase();
-    return it.title.toLowerCase().includes(q) || it.username.toLowerCase().includes(q) || it.url.toLowerCase().includes(q);
+    return it.title.toLowerCase().includes(q);
   });
 
   if (!user) {
@@ -317,12 +317,27 @@ export default function VaultPage() {
         </div>
 
         {loading && <div className="text-center text-slate-300 text-lg">Loading...</div>}
-        {!loading && filtered.length === 0 && (
+        {!loading && filtered.length === 0 && items.length === 0 && (
           <div className="bg-white/10 backdrop-blur-xl rounded-2xl shadow-xl p-12 text-center text-slate-300 border border-white/20">
             <svg className="w-16 h-16 mx-auto mb-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
             </svg>
-            <p className="text-xl">{search ? "No matching items." : "No items yet. Click 'Add Item' to get started!"}</p>
+            <p className="text-xl">No items yet. Click &apos;Add Item&apos; to get started!</p>
+          </div>
+        )}
+        {!loading && filtered.length === 0 && items.length > 0 && (
+          <div className="bg-white/10 backdrop-blur-xl rounded-2xl shadow-xl p-12 text-center text-slate-300 border border-white/20">
+            <svg className="w-16 h-16 mx-auto mb-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <p className="text-xl font-semibold mb-2">No vaults found</p>
+            <p className="text-sm text-slate-400">No items match &quot;{search}&quot;</p>
+            <button 
+              onClick={() => setSearch("")}
+              className="mt-4 px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-all text-sm"
+            >
+              Clear Search
+            </button>
           </div>
         )}
 
